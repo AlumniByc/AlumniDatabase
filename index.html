@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f5b">
+  <title>CHRIST Alumni — Departments &amp; Courses</title>
+  <link rel="icon" type="image/jpeg" href="christ-university-logo-alumni%20.jpeg">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <script src="runtime.js?v=1" defer></script>
+  <script src="config.js?v=10" defer></script>
+  <script src="app.js?v=23" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CHRIST University">
+        <img class="sidebar-christ-crest" src="christ-university-logo.png" alt="CHRIST University crest">
+        <span class="college-wordmark"><strong>CHRIST</strong><small>DEEMED TO BE UNIVERSITY</small></span>
+      </a>
+      <div class="sidebar-nav-heading">
+        <button class="mobile-menu sidebar-toggle" id="mobile-menu" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
+        <span class="sidebar-nav-label">Departments</span>
+      </div>
+      <nav class="department-nav" id="department-nav" aria-label="Departments"></nav>
+      <div class="sidebar-bottom">
+        <button class="sidebar-help" id="setup-button" type="button"><span class="help-icon">?</span> Data setup <span class="arrow">↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div class="heading-copy">
+          <div class="headline-brand" aria-label="CHRIST University">
+            <img class="christ-crest" src="christ-university-logo.png" alt="CHRIST University crest">
+            <span class="christ-wordmark"><strong>CHRIST</strong><small>(DEEMED TO BE UNIVERSITY)</small></span>
+            <img class="alumni-headline-logo" src="christ-university-logo-alumni%20.jpeg" alt="Office of Alumni Engagement logo">
+          </div>
+        </div>
+        <div class="heading-actions"><button class="button button-dark" id="refresh-button" type="button"><span class="refresh-icon">↻</span> Refresh now</button></div>
+      </section>
+
+      <section class="directory-panel">
+        <div class="toolbar">
+          <label class="search-box"><span class="search-icon">⌕</span><input id="search-input" type="search" placeholder="Search name, company, location…" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="toolbar-right">
+            <button class="button button-quiet select-profiles-button" id="select-profiles-button" type="button" aria-pressed="false">Select profiles</button>
+            <button class="button button-quiet unselect-all-button" id="unselect-all-button" type="button" disabled>Unselect all</button>
+            <button class="button button-dark csv-download-button" id="csv-download-button" type="button" disabled>Download selected (0) CSV</button>
+            <label class="select-wrap">
+              <span>Sort by</span>
+              <select id="sort-select">
+                <option value="name-asc">Name A–Z</option>
+                <option value="name-desc">Name Z–A</option>
+                <option value="year-desc">Latest class</option>
+                <option value="year-asc">Earliest class</option>
+                <option value="company-asc">Company A–Z</option>
+              </select>
+            </label>
+            <button class="view-toggle" aria-label="List view" title="List view">☷</button>
+          </div>
+        </div>
+        <div class="feed-error" id="feed-error" role="status" hidden></div>
+        <div class="filter-row"><div class="department-filters" id="department-filters"></div><span class="filter-note" id="filter-note">All departments</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="selection-col">
+                  <input id="select-page-checkbox" class="row-checkbox" type="checkbox" aria-label="Select all alumni on this page">
+                </th>
+                <th><button data-sort="name">ALUMNI <span class="sort-mark">↕</span></button></th>
+                <th><button data-sort="department">DEPARTMENT <span class="sort-mark">↕</span></button></th>
+                <th><button data-sort="course">COURSE <span class="sort-mark">↕</span></button></th>
+                <th><button data-sort="year">CLASS YEAR <span class="sort-mark">↕</span></button></th>
+                <th><button data-sort="company">CURRENTLY AT <span class="sort-mark">↕</span></button></th>
+                <th><button data-sort="location">LOCATION <span class="sort-mark">↕</span></button></th>
+                <th>CONTACT</th>
+              </tr>
+            </thead>
+            <tbody id="alumni-rows"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>No alumni found</h3>
+            <p>Try a different search or department.</p>
+            <button class="button button-quiet" id="clear-filters">Clear filters</button>
+          </div>
+        </div>
+        <footer class="table-footer"><span id="showing-label">Loading directory…</span><div class="pagination"><button id="prev-page" aria-label="Previous page" disabled>←</button><span id="page-label">1 / 1</span><button id="next-page" aria-label="Next page" disabled>→</button></div></footer>
+      </section>
+      <footer class="data-footer" aria-label="Data update status">
+        <div><span class="footer-label">DATA STATUS</span><strong id="directory-status">Connecting…</strong></div>
+        <div><span class="footer-label">LAST UPDATED</span><strong id="last-updated">Waiting for first update</strong></div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="setup-dialog" class="setup-dialog">
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+    </form>
+    <div class="eyebrow">GETTING STARTED</div>
+    <h2>Connect your directory</h2>
+    <p class="dialog-intro">
+      Use one published Google spreadsheet per department, with a separate tab for every course.
+      Add the spreadsheet link and each tab's gid in <code>config.js</code>.
+    </p>
+    <ol class="setup-steps">
+      <li>
+        <span>01</span>
+        <div>
+          <strong>Organize course tabs</strong>
+          <p>Keep one spreadsheet per department and give each course its own tab with a header row.</p>
+        </div>
+      </li>
+      <li>
+        <span>02</span>
+        <div>
+          <strong>Publish the whole spreadsheet</strong>
+          <p>In Sheets, use <em>File → Share → Publish to web</em> and publish the entire document as CSV. Copy its published link. Get each tab's gid from the URL when you select that tab.</p>
+        </div>
+      </li>
+      <li>
+        <span>03</span>
+        <div>
+          <strong>Add links and tab gids</strong>
+          <p>In <code>config.js</code>, set one <code>spreadsheetUrl</code> per department and enter each course tab's <code>gid</code>.</p>
+        </div>
+      </li>
+      <li>
+        <span>04</span>
+        <div>
+          <strong>Use these columns</strong>
+          <p>Include <code>Name</code>, <code>Email</code>, <code>Department</code>, <code>Course</code>, <code>Graduation Year</code>, <code>Company</code>, <code>Job Title</code>, and <code>Location</code>.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="privacy-note">
+      <span>↗</span>
+      <p><strong>Privacy check</strong> Published sheets can be viewed by anyone with the link. Only publish fields alumni have approved for the directory.</p>
+    </div>
+    <form method="dialog">
+      <button class="button button-dark dialog-done">Got it</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="runtime-error" id="runtime-error" role="alert" hidden></div>
+</body>
+</html>
